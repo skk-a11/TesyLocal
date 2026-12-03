@@ -1,1 +1,23 @@
-plugins { id 'com.android.application' }; android { namespace 'bg.tesylocal'; compileSdk 35; defaultConfig { applicationId 'bg.tesylocal'; minSdk 26; targetSdk 34; versionCode 10; versionName '3.5.1' } }
+plugins { id 'com.android.application' }
+
+def separateTest = project.hasProperty('telemetrySideBySide')
+android {
+    namespace 'bg.tesylocal'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'bg.tesylocal'
+        minSdk 26
+        targetSdk 34
+        versionCode = separateTest ? 11 : 10
+        versionName = separateTest ? '3.5.1-test' : '3.5.1'
+        manifestPlaceholders = [appLabel: 'TESY Local']
+    }
+    buildTypes {
+        debug {
+            if (separateTest) {
+                applicationIdSuffix '.telemetry'
+                manifestPlaceholders = [appLabel: 'TESY Local Test']
+            }
+        }
+    }
+}
